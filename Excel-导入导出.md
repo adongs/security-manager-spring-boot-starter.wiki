@@ -29,6 +29,36 @@ compressionFormat|string|压缩格式,可以自己扩展|zip
 
 1.如果你不了解[EsayPoi](http://easypoi.mydoc.io)需要提前了解
 
+2.创建实体类
+
+```
+public class TestModel {
+    /**
+     * 测试字段
+     */
+    @Excel(name = "测试")
+    private String test;
+    @Excel(name = "测试2")
+    private String sign;
+
+    public String getTest() {
+        return test;
+    }
+
+    public void setTest(String test) {
+        this.test = test;
+    }
+
+    public String getSign() {
+        return sign;
+    }
+
+    public void setSign(String sign) {
+        this.sign = sign;
+    }
+}
+```
+
 2.在collection上加上@ResponseExcel注解
 
 ```
