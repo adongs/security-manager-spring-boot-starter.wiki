@@ -59,7 +59,7 @@ public class TestModel {
 }
 ```
 
-2.在collection上加上@ResponseExcel注解(不能在controller类上加@ResponseBody或者使用@RestController,在方法上不能加@ResponseBody,这样会导致@ResponseExcel无效)
+2.在collection上加上@ResponseExcel注解(支持ResponseEntity)
 
 ```java
     //导出方式1
