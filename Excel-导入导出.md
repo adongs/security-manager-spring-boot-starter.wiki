@@ -253,8 +253,9 @@ public class Excel {
     }
 ```
 
+6.excel样式可以参考ExcelExportStylerDefaultImpl的实现,不需要用spring管理bean
 
-
+7.excel国际化和数据转换参考DefaultIExcelI18nHandler,ExcelDataHandlerDefaultImpl的实现,需要用spring管理bean
 
 
 
