@@ -90,6 +90,23 @@ public class TestModel {
         return new ResponseEntity(list, HttpStatus.OK);
     }
 ```
+3.如果压缩导出excel(默认实现了zip格式压缩)
+
+```java
+    @GetMapping("t1")
+    @ResponseExcel(name = "测试数据",compression=true)
+    public List<TestModel> test2(@RequestParam("count") int count)throws Exception{
+        List<TestModel> list = Lists.newArrayList();
+        for (int i = 0; i < count; i++) {
+            TestModel testModel1 = new TestModel();
+            testModel1.setTest(i+"测试");
+            testModel1.setSign(i+"测试2");
+            list.add(testModel1);
+        }
+        return list;
+    }
+```
+
 
 
 
