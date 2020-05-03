@@ -90,7 +90,48 @@ public class TestModel {
         return new ResponseEntity(list, HttpStatus.OK);
     }
 ```
-3.如果压缩导出excel(默认实现了zip格式压缩)
+
+3.自定义响应header,两种方式都支持
+```java
+    //导出方式1
+    @GetMapping("t1")
+    @ResponseExcel(name = "测试数据",headers = {"test:test-value"})
+    public List<TestModel> test2(@RequestParam("count") int count)throws Exception{
+        List<TestModel> list = Lists.newArrayList();
+        for (int i = 0; i < count; i++) {
+            TestModel testModel1 = new TestModel();
+            testModel1.setTest(i+"测试");
+            testModel1.setSign(i+"测试2");
+            list.add(testModel1);
+        }
+        return list;
+    }
+
+    //导出方式2
+    @GetMapping("t2")
+    @ResponseExcel("测试数据")
+    public ResponseEntity test2(@RequestParam("count") int count)throws Exception{
+        List<TestModel> list = Lists.newArrayList();
+        for (int i = 0; i < count; i++) {
+            TestModel testModel1 = new TestModel();
+            testModel1.setTest(i+"测试");
+            testModel1.setSign(i+"测试2");
+            list.add(testModel1);
+        }
+        MultiValueMap<String, String> headers = new HttpHeaders();
+        headers.add("test","test-value");
+        return new ResponseEntity(list,headers, HttpStatus.OK);
+    }
+```
+
+4.EL表达式提取
+```
+
+```
+
+
+
+5.如果压缩导出excel(默认实现了zip格式压缩,自定义压缩,需要实现Compression接口,并交给spring容器管理,具体可以参考默认ZipCompression)
 
 ```java
     @GetMapping("t1")
@@ -106,6 +147,9 @@ public class TestModel {
         return list;
     }
 ```
+
+
+
 
 
 
