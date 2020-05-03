@@ -31,7 +31,7 @@ compressionFormat|string|压缩格式,可以自己扩展|zip
 
 2.创建实体类(导出模型)
 
-```
+```java
 public class TestModel {
     /**
      * 测试字段
@@ -61,7 +61,7 @@ public class TestModel {
 
 2.在collection上加上@ResponseExcel注解(不能在controller类上加@ResponseBody或者使用@RestController,在方法上不能加@ResponseBody,这样会导致@ResponseExcel无效)
 
-```
+```java
     //导出方式1
     @GetMapping("t1")
     @ResponseExcel("测试数据")
