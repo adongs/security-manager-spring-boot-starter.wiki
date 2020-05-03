@@ -29,7 +29,7 @@ compressionFormat|string|压缩格式,可以自己扩展|zip
 
 1.如果你不了解[EsayPoi](http://easypoi.mydoc.io)需要提前了解
 
-2.创建实体类
+2.创建实体类(导出模型)
 
 ```
 public class TestModel {
@@ -59,11 +59,38 @@ public class TestModel {
 }
 ```
 
-2.在collection上加上@ResponseExcel注解
+2.在collection上加上@ResponseExcel注解(不能在controller类上加@ResponseBody或者使用@RestController,在方法上不能加@ResponseBody,这样会导致@ResponseExcel无效)
 
 ```
+    //导出方式1
+    @GetMapping("t1")
+    @ResponseExcel("测试数据")
+    public List<TestModel> test2(@RequestParam("count") int count)throws Exception{
+        List<TestModel> list = Lists.newArrayList();
+        for (int i = 0; i < count; i++) {
+            TestModel testModel1 = new TestModel();
+            testModel1.setTest(i+"测试");
+            testModel1.setSign(i+"测试2");
+            list.add(testModel1);
+        }
+        return list;
+    }
 
+    //导出方式2
+    @GetMapping("t2")
+    @ResponseExcel("测试数据")
+    public ResponseEntity test2(@RequestParam("count") int count)throws Exception{
+        List<TestModel> list = Lists.newArrayList();
+        for (int i = 0; i < count; i++) {
+            TestModel testModel1 = new TestModel();
+            testModel1.setTest(i+"测试");
+            testModel1.setSign(i+"测试2");
+            list.add(testModel1);
+        }
+        return new ResponseEntity(list, HttpStatus.OK);
+    }
 ```
+
 
 
 
