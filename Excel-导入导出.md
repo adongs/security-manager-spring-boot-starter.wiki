@@ -258,7 +258,31 @@ public class Excel {
 7.excel国际化和数据转换参考DefaultIExcelI18nHandler,ExcelDataHandlerDefaultImpl的实现,需要用spring管理bean
 
 
+#### Excel导入
+
+> Excel导入是基于esayPoi进行封装的,可以进行快速的导入,同时支持文件保存
+
+> @ResponseExcel 
+
+|参数名称|类型|说明|默认值
+|---|---|---|---|
+name|string|上传参数名称,如果为空,将上传的所有excel文件导入同一个模型|空
+check|boolean|是否开启校验(开启会降低导入速度)|false
+group|Class<?> [] |校验组|空
+savePath|string|文件保存路径(如果为空则不保存)|空
+processor|ExcelProcessor|文件保存处理器,默认实现了同步保存到磁盘,建议自己实现异步保存,提高效率|DefaultFileProcessor
+
+> 用例
 
 
+1.接收上传文件数据,并保存到指定路径下
+```
+    @GetMapping(value = "a")
+    @ResponseBody
+    public String encryption2( @RequestExcel(value = "file",savePath = "/Users/test/Documents/Erdos/demo/target/") List<TestModel> list){
+        System.out.println(list.size());
+        return "ok";
+    }
+```
 
-
+2.自定义文件处理器需要实现ExcelProcessor接口并用spring管理bean
