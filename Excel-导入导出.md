@@ -188,7 +188,48 @@ public class Excel {
 
 5.EL表达式提取,EL表达式提取模型中的值
 ```
+    @GetMapping("t1")
+    @ResponseExcel(name = "#return.fileName",
+            sheetName = "#return.sheetName",
+            title = "#return.title",
+            data = "#return.data")
+    public Excel test0(@RequestParam("count") int count)throws Exception{
+        List<TestModel> list = Lists.newArrayList();
+        for (int i = 0; i < count; i++) {
+            TestModel testModel1 = new TestModel();
+            testModel1.setTest(i+"测试");
+            testModel1.setSign(i+"测试2");
+            list.add(testModel1);
+        }
+        Excel excel = new Excel();
+        excel.setFileName("测试文件名称");
+        excel.setSheetName("测试sheet");
+        excel.setTitle("标题名称");
+        excel.setData(list);
+        return excel;
+    }
 
+
+    @GetMapping("t2")
+    @ResponseExcel(name = "#return.fileName",
+            sheetName = "#return.sheetName",
+            title = "#return.title",
+            data = "#return.data")
+    public ResponseEntity test2(@RequestParam("count") int count)throws Exception{
+        List<TestModel> list = Lists.newArrayList();
+        for (int i = 0; i < count; i++) {
+            TestModel testModel1 = new TestModel();
+            testModel1.setTest(i+"测试");
+            testModel1.setSign(i+"测试2");
+            list.add(testModel1);
+        }
+        Excel excel = new Excel();
+        excel.setFileName("测试文件名称");
+        excel.setSheetName("测试sheet");
+        excel.setTitle("标题名称");
+        excel.setData(list);
+        return new ResponseEntity(excel, HttpStatus.OK);
+    }
 ```
 
 
