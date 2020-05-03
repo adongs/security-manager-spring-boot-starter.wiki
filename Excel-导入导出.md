@@ -124,10 +124,74 @@ public class TestModel {
     }
 ```
 
-4.EL表达式提取
+4.EL表达式提取,新建一个模型包换导出数据,文件名称,标题,和sheet名称
+```
+
+/**
+ * 导出模型
+ * @author yudong
+ * @version 1.0
+ */
+public class Excel {
+
+  /**
+     * 导出文件名称
+     */
+    private String fileName;
+    /**
+     * excel 标题
+     */
+    private String title;
+    /**
+     * sheet名称
+     */
+    private String sheetName;
+    /**
+     * 需要导出的数据
+     */
+    private List<TestModel> data;
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getSheetName() {
+        return sheetName;
+    }
+
+    public void setSheetName(String sheetName) {
+        this.sheetName = sheetName;
+    }
+
+    public List<TestModel> getData() {
+        return data;
+    }
+
+    public void setData(List<TestModel> data) {
+        this.data = data;
+    }
+}
+
+```
+
+5.EL表达式提取,EL表达式提取模型中的值
 ```
 
 ```
+
+
 
 
 
